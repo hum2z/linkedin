@@ -1,0 +1,7 @@
+# Local environment / secrets — never commit these
+.env
+*.env
+__pycache__/
+*.pyc
+.venv/
+venv/

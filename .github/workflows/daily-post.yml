@@ -1,0 +1,56 @@
+name: Daily LinkedIn post
+
+on:
+  schedule:
+    # 01:00 UTC == 05:00 Asia/Dubai (UTC+4). GitHub cron is always in UTC.
+    - cron: "0 1 * * *"
+  # Lets you trigger a run by hand from the Actions tab to test it.
+  workflow_dispatch:
+
+# Needed so the job can commit the updated history.jsonl back to the repo.
+permissions:
+  contents: write
+
+# Don't let two runs overlap.
+concurrency:
+  group: daily-linkedin-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate and publish post
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Static-token option:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          # Refresh-token option (used automatically if all three are set):
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
+        run: python post_to_linkedin.py
+
+      - name: Commit updated history
+        run: |
+          if [[ -n "$(git status --porcelain history.jsonl)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add history.jsonl
+            git commit -m "Record daily LinkedIn post [skip ci]"
+            git push
+          else
+            echo "No history change to commit."
+          fi

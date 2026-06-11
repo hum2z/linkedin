@@ -1,0 +1,14 @@
+# One topic/theme per line. Lines starting with # are ignored.
+# The script rotates through these one per day. Edit freely — add as many
+# as you like and reorder them however you want.
+
+Lessons learned from a recent project or mistake
+A productivity habit or workflow that actually changed how I work
+An opinion on a trend in my industry
+A short story about a challenge I overcame at work
+Career advice I wish I'd received earlier
+A tool or resource I find genuinely useful and why
+Reflections on collaboration and working with great teammates
+What I'm currently learning and why it matters
+A myth or piece of common advice I disagree with
+How I think about prioritization and saying no

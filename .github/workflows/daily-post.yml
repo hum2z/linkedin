@@ -1,9 +1,11 @@
 name: Daily LinkedIn post
 
 on:
-  schedule:
-    # 01:00 UTC == 05:00 Asia/Dubai (UTC+4). GitHub cron is always in UTC.
-    - cron: "0 1 * * *"
+  # Daily schedule disabled to stop failing scheduled runs (and their email alerts).
+  # Re-enable by uncommenting the schedule block below.
+  # schedule:
+  #   # 01:00 UTC == 05:00 Asia/Dubai (UTC+4). GitHub cron is always in UTC.
+  #   - cron: "0 1 * * *"
   # Lets you trigger a run by hand from the Actions tab to test it.
   workflow_dispatch:
 

@@ -10,7 +10,8 @@
     "still": "remotion still LifeAdmin out/still.png",
     "upgrade": "remotion upgrade",
     "transcript": "node scripts/make-transcript.mjs",
-    "build:explainer": "remotion render LifeAdminExplainer out/life-admin-explainer.mp4"
+    "build:explainer": "remotion render LifeAdminExplainer out/life-admin-explainer.mp4",
+    "voiceover": "node scripts/build-voiceover.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.503",

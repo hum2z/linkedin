@@ -6,7 +6,7 @@ the same three assets and share one visual system.
 
 | Composition id | Length | What it is |
 | --- | --- | --- |
-| `LifeAdminExplainer` | ~89s | Narrated breakdown: the problem, the workflow, what happens to an email, before/after, why it's useful |
+| `LifeAdminExplainer` | 88.7s | Narrated breakdown: the problem, the workflow, what happens to an email, before/after, why it's useful |
 | `LifeAdmin` | ~25s | Short product film — no voice, cut for a feed |
 
 ---
@@ -48,58 +48,96 @@ npx remotion render LifeAdminExplainer out/scene.mp4 --frames=1200-1480
 
 ---
 
-## Replacing the voiceover
+## The voiceover
 
-The explainer ships with a **silent placeholder** at
-`public/audio/voiceover.mp3` and *estimated* word timings, so it renders and can
-be judged before a voice exists. Two steps to make it real:
+The narration is already generated and in the repo:
 
-**1. Record or generate the narration.** The script is
-`scripts/narration.txt` — that file is the source of truth for the words. Save
-the result as `public/audio/voiceover.mp3`.
+- **Voice:** *Youthful Male Narrator* (Fish Audio public library, voice id
+  `7e5102e4f5ff4339bc8ad0692279436c`) — young, conversational, narration/
+  educational. Not a cloned voice of anyone.
+- **Pace:** 233 words at **165 wpm**, which is the raw voice slowed to 0.878×
+  (it reads at ~197 wpm on its own). Pitch is preserved.
+- `public/audio/voiceover.mp3` — the assembled track, loudness-normalised to
+  −16 LUFS.
+- `src/data/transcript.json` — real per-sentence timings, `"estimated": false`.
 
-**2. Replace the word timings.** Every cut, callout and subtitle in the video is
-derived from `src/data/transcript.json`, so this is the only other thing to
-update. With [Whisper](https://github.com/openai/whisper) locally:
+### How it was built, and how to redo it
+
+`scripts/narration.txt` is the source of truth for the words. One audio clip per
+sentence lives in `scripts/voice-clips/` (`001.mp3` … `019.mp3`, sorted in
+order), and:
+
+```bash
+npm run voiceover
+```
+
+trims the silence off each clip, paces them to hit the target length, joins them
+with a measured breath between sentences and a longer one between paragraphs,
+normalises the result, and writes both the mp3 and the word timings.
+
+Per-sentence clips rather than one long take is what makes every scene cut land
+exactly on the words it belongs to — no forced aligner needed, and the pauses
+are set here rather than being whatever the voice happened to do.
+
+**To change the voice:** regenerate the clips with any TTS (one file per line of
+`narration.txt`, named so they sort in order), drop them in `scripts/voice-clips/`
+and run `npm run voiceover` again. Nothing else in the project changes.
+
+**To change the words:** edit `scripts/narration.txt`, regenerate the clips for
+the lines you changed, and run `npm run voiceover`.
+
+Knobs at the top of `scripts/build-voiceover.mjs`:
+
+```js
+const TARGET_TOTAL   = 89;    // finished video length in seconds
+const LEAD_IN        = 1.0;   // silence before the first word
+const TAIL           = 3.2;   // how long the end card holds
+const GAP_SENTENCE   = 0.22;  // breath between sentences
+const GAP_PARAGRAPH  = 0.5;   // breath between paragraphs
+```
+
+The speaking rate is derived, not set: the clips are stretched or compressed by
+whatever it takes to fit `TARGET_TOTAL`. Raise the target and the voice slows
+down. The script prints the resulting words-per-minute so you can see where it
+landed.
+
+### Using your own recording instead
+
+Record the script in one take, save it as `public/audio/voiceover.mp3`, and
+replace `src/data/transcript.json` with real word timings — e.g. with
+[Whisper](https://github.com/openai/whisper):
 
 ```bash
 whisper public/audio/voiceover.mp3 --model small --word_timestamps True --output_format json
 ```
 
-Then reshape it into the format below (any tool that gives you per-word start
-and end times will do — the file is deliberately simple):
+reshaped into:
 
 ```json
 {
   "estimated": false,
   "audio": "audio/voiceover.mp3",
-  "speechEndsAt": 86.14,
-  "duration": 89.34,
+  "speechEndsAt": 85.5,
+  "duration": 88.7,
   "words": [
     {"word": "Let", "start": 1.0, "end": 1.26},
-    {"word": "me", "start": 1.26, "end": 1.48}
+    {"word": "me", "start": 1.26, "end": 1.44}
   ]
 }
 ```
 
-- `speechEndsAt` — when the last word finishes. The end card comes up just after.
-- `duration` — total video length. `durationInFrames` is read from this.
-- `words` — in order, with punctuation kept on the word (`"day,"`, `"works."`).
-  Punctuation is what breaks the subtitles into lines and paces the cuts.
+- `speechEndsAt` — when the last word finishes; the end card comes up just after.
+- `duration` — total video length; `durationInFrames` is read from this.
+- `words` — in order, punctuation kept on the word (`"day,"`, `"works."`).
+  Punctuation is what breaks the subtitles into lines.
 
-Nothing else needs to change. The scenes are anchored to *phrases*, not
-timestamps: `timing.ts` looks up "So I built Life Admin" in the transcript and
-starts the intro scene there. A slower or faster read simply moves every cut
-with it.
+Every cut, callout and subtitle is derived from that file. The scenes are
+anchored to *phrases*, not timestamps — `timing.ts` looks up "So I built Life
+Admin" in the transcript and starts the intro scene there — so a slower or faster
+read simply moves every cut with it.
 
-To go back to estimated timings after editing the script:
-
-```bash
-npm run transcript          # rewrites transcript.json + the silent placeholder
-```
-
-Adjust `SPEECH_SECONDS` in `scripts/make-transcript.mjs` to change the assumed
-speaking rate (currently 233 words over 85.5s ≈ 164 wpm).
+`npm run transcript` regenerates *estimated* timings and a silent placeholder
+from `narration.txt` alone, if you ever want to work without audio again.
 
 ---
 
@@ -173,8 +211,9 @@ and paste the output into `src/fonts/inter.ts`.
 
 ## Sound
 
-Only the voiceover is played. The video carries a silent AAC track when the
-placeholder is in place, and the edit leaves obvious holes for effects:
+The narration is mixed at −16 LUFS with peaks just under −1.5 dBTP, which is
+where social platforms want it. Nothing else is played, and the edit leaves
+obvious holes for effects:
 
 | beat | roughly |
 | --- | --- |
@@ -187,7 +226,9 @@ placeholder is in place, and the edit leaves obvious holes for effects:
 | end card | 86s |
 
 Add them as extra `<Audio>` tags in `components/Voiceover.tsx` and keep them
-well under the voice.
+well under the voice. That component also carries a 1.41× gain — the clip is
+mono and Remotion splits it across two channels on the way out, which costs
+exactly 3 dB.
 
 ---
 

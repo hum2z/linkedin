@@ -1,1173 +1,1173 @@
 {
-  "estimated": true,
+  "estimated": false,
   "audio": "audio/voiceover.mp3",
-  "speechEndsAt": 86.144,
-  "duration": 89.344,
+  "speechEndsAt": 85.507,
+  "duration": 88.707,
   "words": [
     {
       "word": "Let",
       "start": 1,
-      "end": 1.263
+      "end": 1.296
     },
     {
       "word": "me",
-      "start": 1.263,
-      "end": 1.481
+      "start": 1.296,
+      "end": 1.542
     },
     {
       "word": "show",
-      "start": 1.481,
-      "end": 1.788
+      "start": 1.542,
+      "end": 1.888
     },
     {
       "word": "you",
-      "start": 1.788,
-      "end": 2.051
+      "start": 1.888,
+      "end": 2.183
     },
     {
       "word": "how",
-      "start": 2.051,
-      "end": 2.314
+      "start": 2.183,
+      "end": 2.479
     },
     {
       "word": "this",
-      "start": 2.314,
-      "end": 2.621
+      "start": 2.479,
+      "end": 2.825
     },
     {
       "word": "email",
-      "start": 2.621,
-      "end": 2.973
+      "start": 2.825,
+      "end": 3.221
     },
     {
       "word": "automation",
-      "start": 2.973,
-      "end": 3.547
+      "start": 3.221,
+      "end": 3.867
     },
     {
       "word": "actually",
-      "start": 3.547,
-      "end": 4.032
+      "start": 3.867,
+      "end": 4.414
     },
     {
       "word": "works.",
-      "start": 4.032,
-      "end": 4.384
+      "start": 4.414,
+      "end": 4.81
     },
     {
       "word": "The",
-      "start": 4.74,
-      "end": 5.003
+      "start": 5.03,
+      "end": 5.286
     },
     {
       "word": "problem",
-      "start": 5.003,
-      "end": 5.443
+      "start": 5.286,
+      "end": 5.715
     },
     {
       "word": "is",
-      "start": 5.443,
-      "end": 5.662
+      "start": 5.715,
+      "end": 5.928
     },
     {
       "word": "pretty",
-      "start": 5.662,
-      "end": 6.058
+      "start": 5.928,
+      "end": 6.315
     },
     {
       "word": "simple.",
-      "start": 6.058,
-      "end": 6.454
+      "start": 6.315,
+      "end": 6.701
     },
     {
       "word": "You",
-      "start": 6.98,
-      "end": 7.243
+      "start": 7.201,
+      "end": 7.438
     },
     {
       "word": "probably",
-      "start": 7.243,
-      "end": 7.728
+      "start": 7.438,
+      "end": 7.875
     },
     {
       "word": "get",
-      "start": 7.728,
-      "end": 7.991
+      "start": 7.875,
+      "end": 8.112
     },
     {
       "word": "dozens",
-      "start": 7.991,
-      "end": 8.387
+      "start": 8.112,
+      "end": 8.47
     },
     {
       "word": "of",
-      "start": 8.387,
-      "end": 8.605
+      "start": 8.47,
+      "end": 8.666
     },
     {
       "word": "emails",
-      "start": 8.605,
-      "end": 9.001
+      "start": 8.666,
+      "end": 9.024
     },
     {
       "word": "a",
-      "start": 9.001,
-      "end": 9.175
+      "start": 9.024,
+      "end": 9.18
     },
     {
       "word": "day,",
-      "start": 9.175,
-      "end": 9.438
+      "start": 9.18,
+      "end": 9.417
     },
     {
       "word": "and",
-      "start": 9.608,
-      "end": 9.871
+      "start": 9.57,
+      "end": 9.807
     },
     {
       "word": "a",
-      "start": 9.871,
-      "end": 10.044
+      "start": 9.807,
+      "end": 9.964
     },
     {
       "word": "lot",
-      "start": 10.044,
-      "end": 10.307
+      "start": 9.964,
+      "end": 10.201
     },
     {
       "word": "of",
-      "start": 10.307,
-      "end": 10.526
+      "start": 10.201,
+      "end": 10.398
     },
     {
       "word": "them",
-      "start": 10.526,
-      "end": 10.833
+      "start": 10.398,
+      "end": 10.675
     },
     {
       "word": "contain",
-      "start": 10.833,
-      "end": 11.274
+      "start": 10.675,
+      "end": 11.072
     },
     {
       "word": "something",
-      "start": 11.274,
-      "end": 11.803
+      "start": 11.072,
+      "end": 11.55
     },
     {
       "word": "you",
-      "start": 11.803,
-      "end": 12.066
+      "start": 11.55,
+      "end": 11.787
     },
     {
       "word": "need",
-      "start": 12.066,
-      "end": 12.373
+      "start": 11.787,
+      "end": 12.064
     },
     {
       "word": "to",
-      "start": 12.373,
-      "end": 12.592
+      "start": 12.064,
+      "end": 12.261
     },
     {
       "word": "do.",
-      "start": 12.592,
-      "end": 12.81
+      "start": 12.261,
+      "end": 12.458
     },
     {
       "word": "Maybe",
-      "start": 13.166,
-      "end": 13.518
+      "start": 12.678,
+      "end": 13.069
     },
     {
       "word": "a",
-      "start": 13.518,
-      "end": 13.691
+      "start": 13.069,
+      "end": 13.263
     },
     {
       "word": "payment",
-      "start": 13.691,
-      "end": 14.132
+      "start": 13.263,
+      "end": 13.753
     },
     {
       "word": "deadline,",
-      "start": 14.132,
-      "end": 14.617
+      "start": 13.753,
+      "end": 14.294
     },
     {
       "word": "an",
-      "start": 14.787,
-      "end": 15.005
+      "start": 14.483,
+      "end": 14.726
     },
     {
       "word": "event,",
-      "start": 15.005,
-      "end": 15.357
+      "start": 14.726,
+      "end": 15.117
     },
     {
       "word": "an",
-      "start": 15.527,
-      "end": 15.745
+      "start": 15.306,
+      "end": 15.549
     },
     {
       "word": "appointment,",
-      "start": 15.745,
-      "end": 16.364
+      "start": 15.549,
+      "end": 16.238
     },
     {
       "word": "or",
-      "start": 16.534,
-      "end": 16.752
+      "start": 16.427,
+      "end": 16.67
     },
     {
       "word": "a",
-      "start": 16.752,
-      "end": 16.926
+      "start": 16.67,
+      "end": 16.864
     },
     {
       "word": "document",
-      "start": 16.926,
-      "end": 17.411
+      "start": 16.864,
+      "end": 17.404
     },
     {
       "word": "you",
-      "start": 17.411,
-      "end": 17.674
+      "start": 17.404,
+      "end": 17.696
     },
     {
       "word": "need",
-      "start": 17.674,
-      "end": 17.981
+      "start": 17.696,
+      "end": 18.038
     },
     {
       "word": "to",
-      "start": 17.981,
-      "end": 18.199
+      "start": 18.038,
+      "end": 18.281
     },
     {
       "word": "send.",
-      "start": 18.199,
-      "end": 18.507
+      "start": 18.281,
+      "end": 18.623
     },
     {
       "word": "And",
-      "start": 19.032,
-      "end": 19.295
+      "start": 19.123,
+      "end": 19.401
     },
     {
       "word": "it's",
-      "start": 19.295,
-      "end": 19.602
+      "start": 19.401,
+      "end": 19.725
     },
     {
       "word": "usually",
-      "start": 19.602,
-      "end": 20.043
+      "start": 19.725,
+      "end": 20.19
     },
     {
       "word": "buried",
-      "start": 20.043,
-      "end": 20.439
+      "start": 20.19,
+      "end": 20.608
     },
     {
       "word": "inside",
-      "start": 20.439,
-      "end": 20.836
+      "start": 20.608,
+      "end": 21.026
     },
     {
       "word": "a",
-      "start": 20.836,
-      "end": 21.009
+      "start": 21.026,
+      "end": 21.21
     },
     {
       "word": "huge",
-      "start": 21.009,
-      "end": 21.317
+      "start": 21.21,
+      "end": 21.534
     },
     {
       "word": "email.",
-      "start": 21.317,
-      "end": 21.668
+      "start": 21.534,
+      "end": 21.905
     },
     {
       "word": "So",
-      "start": 22.194,
-      "end": 22.412
+      "start": 22.405,
+      "end": 22.621
     },
     {
       "word": "I",
-      "start": 22.412,
-      "end": 22.586
+      "start": 22.621,
+      "end": 22.793
     },
     {
       "word": "built",
-      "start": 22.586,
-      "end": 22.938
+      "start": 22.793,
+      "end": 23.14
     },
     {
       "word": "Life",
-      "start": 22.938,
-      "end": 23.245
+      "start": 23.14,
+      "end": 23.444
     },
     {
       "word": "Admin",
-      "start": 23.245,
-      "end": 23.597
+      "start": 23.444,
+      "end": 23.792
     },
     {
       "word": "to",
-      "start": 23.597,
-      "end": 23.815
+      "start": 23.792,
+      "end": 24.008
     },
     {
       "word": "deal",
-      "start": 23.815,
-      "end": 24.123
+      "start": 24.008,
+      "end": 24.311
     },
     {
       "word": "with",
-      "start": 24.123,
-      "end": 24.43
+      "start": 24.311,
+      "end": 24.615
     },
     {
       "word": "that",
-      "start": 24.43,
-      "end": 24.737
+      "start": 24.615,
+      "end": 24.919
     },
     {
       "word": "automatically.",
-      "start": 24.737,
-      "end": 25.445
+      "start": 24.919,
+      "end": 25.618
     },
     {
       "word": "The",
-      "start": 25.97,
-      "end": 26.233
+      "start": 26.118,
+      "end": 26.436
     },
     {
       "word": "workflow",
-      "start": 26.233,
-      "end": 26.718
+      "start": 26.436,
+      "end": 27.024
     },
     {
       "word": "checks",
-      "start": 26.718,
-      "end": 27.115
+      "start": 27.024,
+      "end": 27.503
     },
     {
       "word": "the",
-      "start": 27.115,
-      "end": 27.377
+      "start": 27.503,
+      "end": 27.821
     },
     {
       "word": "inbox",
-      "start": 27.377,
-      "end": 27.729
+      "start": 27.821,
+      "end": 28.247
     },
     {
       "word": "for",
-      "start": 27.729,
-      "end": 27.992
+      "start": 28.247,
+      "end": 28.564
     },
     {
       "word": "new",
-      "start": 27.992,
-      "end": 28.255
+      "start": 28.564,
+      "end": 28.882
     },
     {
       "word": "emails.",
-      "start": 28.255,
-      "end": 28.651
+      "start": 28.882,
+      "end": 29.362
     },
     {
       "word": "As",
-      "start": 29.007,
-      "end": 29.225
+      "start": 29.582,
+      "end": 29.797
     },
     {
       "word": "soon",
-      "start": 29.225,
-      "end": 29.532
+      "start": 29.797,
+      "end": 30.099
     },
     {
       "word": "as",
-      "start": 29.532,
-      "end": 29.751
+      "start": 30.099,
+      "end": 30.313
     },
     {
       "word": "one",
-      "start": 29.751,
-      "end": 30.013
+      "start": 30.313,
+      "end": 30.572
     },
     {
       "word": "comes",
-      "start": 30.013,
-      "end": 30.365
+      "start": 30.572,
+      "end": 30.918
     },
     {
       "word": "in,",
-      "start": 30.365,
-      "end": 30.584
+      "start": 30.918,
+      "end": 31.132
     },
     {
       "word": "the",
-      "start": 30.753,
-      "end": 31.016
+      "start": 31.299,
+      "end": 31.558
     },
     {
       "word": "automation",
-      "start": 31.016,
-      "end": 31.59
+      "start": 31.558,
+      "end": 32.122
     },
     {
       "word": "picks",
-      "start": 31.59,
-      "end": 31.942
+      "start": 32.122,
+      "end": 32.468
     },
     {
       "word": "it",
-      "start": 31.942,
-      "end": 32.16
+      "start": 32.468,
+      "end": 32.683
     },
     {
       "word": "up",
-      "start": 32.16,
-      "end": 32.379
+      "start": 32.683,
+      "end": 32.897
     },
     {
       "word": "and",
-      "start": 32.379,
-      "end": 32.642
+      "start": 32.897,
+      "end": 33.156
     },
     {
       "word": "processes",
-      "start": 32.642,
-      "end": 33.171
+      "start": 33.156,
+      "end": 33.677
     },
     {
       "word": "it.",
-      "start": 33.171,
-      "end": 33.389
+      "start": 33.677,
+      "end": 33.891
     },
     {
       "word": "It",
-      "start": 33.915,
-      "end": 34.133
+      "start": 34.391,
+      "end": 34.622
     },
     {
       "word": "sends",
-      "start": 34.133,
-      "end": 34.485
+      "start": 34.622,
+      "end": 34.995
     },
     {
       "word": "the",
-      "start": 34.485,
-      "end": 34.748
+      "start": 34.995,
+      "end": 35.273
     },
     {
       "word": "email",
-      "start": 34.748,
-      "end": 35.1
+      "start": 35.273,
+      "end": 35.646
     },
     {
       "word": "through",
-      "start": 35.1,
-      "end": 35.54
+      "start": 35.646,
+      "end": 36.113
     },
     {
       "word": "the",
-      "start": 35.54,
-      "end": 35.803
+      "start": 36.113,
+      "end": 36.391
     },
     {
       "word": "AI,",
-      "start": 35.803,
-      "end": 36.022
+      "start": 36.391,
+      "end": 36.622
     },
     {
       "word": "which",
-      "start": 36.191,
-      "end": 36.543
+      "start": 36.802,
+      "end": 37.174
     },
     {
       "word": "analyzes",
-      "start": 36.543,
-      "end": 37.028
+      "start": 37.174,
+      "end": 37.688
     },
     {
       "word": "the",
-      "start": 37.028,
-      "end": 37.291
+      "start": 37.688,
+      "end": 37.967
     },
     {
       "word": "content",
-      "start": 37.291,
-      "end": 37.732
+      "start": 37.967,
+      "end": 38.433
     },
     {
       "word": "and",
-      "start": 37.732,
-      "end": 37.995
+      "start": 38.433,
+      "end": 38.712
     },
     {
       "word": "works",
-      "start": 37.995,
-      "end": 38.346
+      "start": 38.712,
+      "end": 39.084
     },
     {
       "word": "out",
-      "start": 38.346,
-      "end": 38.609
+      "start": 39.084,
+      "end": 39.363
     },
     {
       "word": "what's",
-      "start": 38.609,
-      "end": 39.005
+      "start": 39.363,
+      "end": 39.782
     },
     {
       "word": "actually",
-      "start": 39.005,
-      "end": 39.491
+      "start": 39.782,
+      "end": 40.296
     },
     {
       "word": "important.",
-      "start": 39.491,
-      "end": 40.02
+      "start": 40.296,
+      "end": 40.857
     },
     {
       "word": "Instead",
-      "start": 40.546,
-      "end": 40.987
+      "start": 41.357,
+      "end": 41.841
     },
     {
       "word": "of",
-      "start": 40.987,
-      "end": 41.205
+      "start": 41.841,
+      "end": 42.08
     },
     {
       "word": "keeping",
-      "start": 41.205,
-      "end": 41.646
+      "start": 42.08,
+      "end": 42.564
     },
     {
       "word": "all",
-      "start": 41.646,
-      "end": 41.908
+      "start": 42.564,
+      "end": 42.853
     },
     {
       "word": "the",
-      "start": 41.908,
-      "end": 42.171
+      "start": 42.853,
+      "end": 43.141
     },
     {
       "word": "unnecessary",
-      "start": 42.171,
-      "end": 42.79
+      "start": 43.141,
+      "end": 43.82
     },
     {
       "word": "text,",
-      "start": 42.79,
-      "end": 43.097
+      "start": 43.82,
+      "end": 44.158
     },
     {
       "word": "it",
-      "start": 43.267,
-      "end": 43.485
+      "start": 44.344,
+      "end": 44.584
     },
     {
       "word": "extracts",
-      "start": 43.485,
-      "end": 43.97
+      "start": 44.584,
+      "end": 45.116
     },
     {
       "word": "the",
-      "start": 43.97,
-      "end": 44.233
+      "start": 45.116,
+      "end": 45.405
     },
     {
       "word": "useful",
-      "start": 44.233,
-      "end": 44.629
+      "start": 45.405,
+      "end": 45.84
     },
     {
       "word": "details",
-      "start": 44.629,
-      "end": 45.07
+      "start": 45.84,
+      "end": 46.324
     },
     {
       "word": "—",
-      "start": 45.07,
-      "end": 45.199
+      "start": 46.324,
+      "end": 46.466
     },
     {
       "word": "what",
-      "start": 45.369,
-      "end": 45.677
+      "start": 46.652,
+      "end": 46.989
     },
     {
       "word": "you",
-      "start": 45.677,
-      "end": 45.939
+      "start": 46.989,
+      "end": 47.278
     },
     {
       "word": "need",
-      "start": 45.939,
-      "end": 46.247
+      "start": 47.278,
+      "end": 47.615
     },
     {
       "word": "to",
-      "start": 46.247,
-      "end": 46.465
+      "start": 47.615,
+      "end": 47.855
     },
     {
       "word": "do,",
-      "start": 46.465,
-      "end": 46.683
+      "start": 47.855,
+      "end": 48.095
     },
     {
       "word": "by",
-      "start": 46.853,
-      "end": 47.071
+      "start": 48.281,
+      "end": 48.521
     },
     {
       "word": "when,",
-      "start": 47.071,
-      "end": 47.379
+      "start": 48.521,
+      "end": 48.858
     },
     {
       "word": "and",
-      "start": 47.549,
-      "end": 47.811
+      "start": 49.045,
+      "end": 49.333
     },
     {
       "word": "any",
-      "start": 47.811,
-      "end": 48.074
+      "start": 49.333,
+      "end": 49.622
     },
     {
       "word": "dates",
-      "start": 48.074,
-      "end": 48.426
+      "start": 49.622,
+      "end": 50.008
     },
     {
       "word": "or",
-      "start": 48.426,
-      "end": 48.644
+      "start": 50.008,
+      "end": 50.247
     },
     {
       "word": "amounts.",
-      "start": 48.644,
-      "end": 49.085
+      "start": 50.247,
+      "end": 50.731
     },
     {
       "word": "Once",
-      "start": 49.611,
-      "end": 49.918
+      "start": 51.231,
+      "end": 51.574
     },
     {
       "word": "that's",
-      "start": 49.918,
-      "end": 50.314
+      "start": 51.574,
+      "end": 52.015
     },
     {
       "word": "extracted,",
-      "start": 50.314,
-      "end": 50.844
+      "start": 52.015,
+      "end": 52.605
     },
     {
       "word": "the",
-      "start": 51.013,
-      "end": 51.276
+      "start": 52.794,
+      "end": 53.087
     },
     {
       "word": "workflow",
-      "start": 51.276,
-      "end": 51.761
+      "start": 53.087,
+      "end": 53.628
     },
     {
       "word": "creates",
-      "start": 51.761,
-      "end": 52.202
+      "start": 53.628,
+      "end": 54.119
     },
     {
       "word": "a",
-      "start": 52.202,
-      "end": 52.376
+      "start": 54.119,
+      "end": 54.313
     },
     {
       "word": "short",
-      "start": 52.376,
-      "end": 52.728
+      "start": 54.313,
+      "end": 54.705
     },
     {
       "word": "summary.",
-      "start": 52.728,
-      "end": 53.168
+      "start": 54.705,
+      "end": 55.196
     },
     {
       "word": "And",
-      "start": 53.694,
-      "end": 53.957
+      "start": 55.696,
+      "end": 55.886
     },
     {
       "word": "this",
-      "start": 53.957,
-      "end": 54.264
+      "start": 55.886,
+      "end": 56.108
     },
     {
       "word": "is",
-      "start": 54.264,
-      "end": 54.482
+      "start": 56.108,
+      "end": 56.266
     },
     {
       "word": "the",
-      "start": 54.482,
-      "end": 54.745
+      "start": 56.266,
+      "end": 56.457
     },
     {
       "word": "part",
-      "start": 54.745,
-      "end": 55.053
+      "start": 56.457,
+      "end": 56.679
     },
     {
       "word": "I",
-      "start": 55.053,
-      "end": 55.226
+      "start": 56.679,
+      "end": 56.805
     },
     {
       "word": "actually",
-      "start": 55.226,
-      "end": 55.712
+      "start": 56.805,
+      "end": 57.156
     },
     {
       "word": "care",
-      "start": 55.712,
-      "end": 56.019
+      "start": 57.156,
+      "end": 57.378
     },
     {
       "word": "about.",
-      "start": 56.019,
-      "end": 56.371
+      "start": 57.378,
+      "end": 57.633
     },
     {
       "word": "Instead",
-      "start": 56.726,
-      "end": 57.167
+      "start": 57.853,
+      "end": 58.288
     },
     {
       "word": "of",
-      "start": 57.167,
-      "end": 57.385
+      "start": 58.288,
+      "end": 58.504
     },
     {
       "word": "opening",
-      "start": 57.385,
-      "end": 57.826
+      "start": 58.504,
+      "end": 58.939
     },
     {
       "word": "a",
-      "start": 57.826,
-      "end": 58
+      "start": 58.939,
+      "end": 59.111
     },
     {
       "word": "massive",
-      "start": 58,
-      "end": 58.441
+      "start": 59.111,
+      "end": 59.546
     },
     {
       "word": "email",
-      "start": 58.441,
-      "end": 58.792
+      "start": 59.546,
+      "end": 59.893
     },
     {
       "word": "and",
-      "start": 58.792,
-      "end": 59.055
+      "start": 59.893,
+      "end": 60.153
     },
     {
       "word": "working",
-      "start": 59.055,
-      "end": 59.496
+      "start": 60.153,
+      "end": 60.588
     },
     {
       "word": "out",
-      "start": 59.496,
-      "end": 59.759
+      "start": 60.588,
+      "end": 60.847
     },
     {
       "word": "what",
-      "start": 59.759,
-      "end": 60.066
+      "start": 60.847,
+      "end": 61.151
     },
     {
       "word": "matters,",
-      "start": 60.066,
-      "end": 60.507
+      "start": 61.151,
+      "end": 61.586
     },
     {
       "word": "you",
-      "start": 60.677,
-      "end": 60.939
+      "start": 61.754,
+      "end": 62.013
     },
     {
       "word": "get",
-      "start": 60.939,
-      "end": 61.202
+      "start": 62.013,
+      "end": 62.273
     },
     {
       "word": "the",
-      "start": 61.202,
-      "end": 61.465
+      "start": 62.273,
+      "end": 62.532
     },
     {
       "word": "important",
-      "start": 61.465,
-      "end": 61.995
+      "start": 62.532,
+      "end": 63.055
     },
     {
       "word": "part",
-      "start": 61.995,
-      "end": 62.302
+      "start": 63.055,
+      "end": 63.358
     },
     {
       "word": "in",
-      "start": 62.302,
-      "end": 62.52
+      "start": 63.358,
+      "end": 63.574
     },
     {
       "word": "a",
-      "start": 62.52,
-      "end": 62.694
+      "start": 63.574,
+      "end": 63.746
     },
     {
       "word": "few",
-      "start": 62.694,
-      "end": 62.957
+      "start": 63.746,
+      "end": 64.005
     },
     {
       "word": "lines.",
-      "start": 62.957,
-      "end": 63.309
+      "start": 64.005,
+      "end": 64.352
     },
     {
       "word": "So",
-      "start": 63.834,
-      "end": 64.053
+      "start": 64.852,
+      "end": 65.062
     },
     {
       "word": "this",
-      "start": 64.053,
-      "end": 64.36
+      "start": 65.062,
+      "end": 65.356
     },
     {
       "word": "is",
-      "start": 64.36,
-      "end": 64.578
+      "start": 65.356,
+      "end": 65.566
     },
     {
       "word": "the",
-      "start": 64.578,
-      "end": 64.841
+      "start": 65.566,
+      "end": 65.818
     },
     {
       "word": "original",
-      "start": 64.841,
-      "end": 65.326
+      "start": 65.818,
+      "end": 66.283
     },
     {
       "word": "email.",
-      "start": 65.326,
-      "end": 65.678
+      "start": 66.283,
+      "end": 66.62
     },
     {
       "word": "And",
-      "start": 66.034,
-      "end": 66.296
+      "start": 66.84,
+      "end": 67.049
     },
     {
       "word": "this",
-      "start": 66.296,
-      "end": 66.604
+      "start": 67.049,
+      "end": 67.294
     },
     {
       "word": "is",
-      "start": 66.604,
-      "end": 66.822
+      "start": 67.294,
+      "end": 67.468
     },
     {
       "word": "what",
-      "start": 66.822,
-      "end": 67.129
+      "start": 67.468,
+      "end": 67.713
     },
     {
       "word": "comes",
-      "start": 67.129,
-      "end": 67.481
+      "start": 67.713,
+      "end": 67.993
     },
     {
       "word": "out",
-      "start": 67.481,
-      "end": 67.744
+      "start": 67.993,
+      "end": 68.203
     },
     {
       "word": "the",
-      "start": 67.744,
-      "end": 68.007
+      "start": 68.203,
+      "end": 68.412
     },
     {
       "word": "other",
-      "start": 68.007,
-      "end": 68.358
+      "start": 68.412,
+      "end": 68.693
     },
     {
       "word": "side.",
-      "start": 68.358,
-      "end": 68.666
+      "start": 68.693,
+      "end": 68.937
     },
     {
       "word": "Same",
-      "start": 69.022,
-      "end": 69.329
+      "start": 69.157,
+      "end": 69.517
     },
     {
       "word": "information,",
-      "start": 69.329,
-      "end": 69.947
+      "start": 69.517,
+      "end": 70.241
     },
     {
       "word": "without",
-      "start": 70.117,
-      "end": 70.558
+      "start": 70.439,
+      "end": 70.955
     },
     {
       "word": "all",
-      "start": 70.558,
-      "end": 70.821
+      "start": 70.955,
+      "end": 71.262
     },
     {
       "word": "the",
-      "start": 70.821,
-      "end": 71.084
+      "start": 71.262,
+      "end": 71.57
     },
     {
       "word": "noise.",
-      "start": 71.084,
-      "end": 71.435
+      "start": 71.57,
+      "end": 71.981
     },
     {
       "word": "The",
-      "start": 71.961,
-      "end": 72.224
+      "start": 72.481,
+      "end": 72.772
     },
     {
       "word": "goal",
-      "start": 72.224,
-      "end": 72.531
+      "start": 72.772,
+      "end": 73.112
     },
     {
       "word": "isn't",
-      "start": 72.531,
-      "end": 72.883
+      "start": 73.112,
+      "end": 73.501
     },
     {
       "word": "to",
-      "start": 72.883,
-      "end": 73.101
+      "start": 73.501,
+      "end": 73.743
     },
     {
       "word": "replace",
-      "start": 73.101,
-      "end": 73.542
+      "start": 73.743,
+      "end": 74.23
     },
     {
       "word": "your",
-      "start": 73.542,
-      "end": 73.849
+      "start": 74.23,
+      "end": 74.57
     },
     {
       "word": "inbox.",
-      "start": 73.849,
-      "end": 74.201
+      "start": 74.57,
+      "end": 74.96
     },
     {
       "word": "It's",
-      "start": 74.557,
-      "end": 74.864
+      "start": 75.18,
+      "end": 75.499
     },
     {
       "word": "to",
-      "start": 74.864,
-      "end": 75.082
+      "start": 75.499,
+      "end": 75.725
     },
     {
       "word": "make",
-      "start": 75.082,
-      "end": 75.389
+      "start": 75.725,
+      "end": 76.044
     },
     {
       "word": "your",
-      "start": 75.389,
-      "end": 75.697
+      "start": 76.044,
+      "end": 76.363
     },
     {
       "word": "inbox",
-      "start": 75.697,
-      "end": 76.049
+      "start": 76.363,
+      "end": 76.728
     },
     {
       "word": "easier",
-      "start": 76.049,
-      "end": 76.445
+      "start": 76.728,
+      "end": 77.14
     },
     {
       "word": "to",
-      "start": 76.445,
-      "end": 76.663
+      "start": 77.14,
+      "end": 77.367
     },
     {
       "word": "deal",
-      "start": 76.663,
-      "end": 76.97
+      "start": 77.367,
+      "end": 77.686
     },
     {
       "word": "with.",
-      "start": 76.97,
-      "end": 77.278
+      "start": 77.686,
+      "end": 78.005
     },
     {
       "word": "And",
-      "start": 77.633,
-      "end": 77.896
+      "start": 78.225,
+      "end": 78.449
     },
     {
       "word": "that's",
-      "start": 77.896,
-      "end": 78.292
+      "start": 78.449,
+      "end": 78.788
     },
     {
       "word": "basically",
-      "start": 78.292,
-      "end": 78.822
+      "start": 78.788,
+      "end": 79.242
     },
     {
       "word": "what",
-      "start": 78.822,
-      "end": 79.129
+      "start": 79.242,
+      "end": 79.505
     },
     {
       "word": "Life",
-      "start": 79.129,
-      "end": 79.437
+      "start": 79.505,
+      "end": 79.768
     },
     {
       "word": "Admin",
-      "start": 79.437,
-      "end": 79.788
+      "start": 79.768,
+      "end": 80.068
     },
     {
       "word": "does",
-      "start": 79.788,
-      "end": 80.096
+      "start": 80.068,
+      "end": 80.331
     },
     {
       "word": "—",
-      "start": 80.096,
-      "end": 80.225
+      "start": 80.331,
+      "end": 80.442
     },
     {
       "word": "it",
-      "start": 80.395,
-      "end": 80.613
+      "start": 80.587,
+      "end": 80.774
     },
     {
       "word": "takes",
-      "start": 80.613,
-      "end": 80.965
+      "start": 80.774,
+      "end": 81.075
     },
     {
       "word": "the",
-      "start": 80.965,
-      "end": 81.228
+      "start": 81.075,
+      "end": 81.3
     },
     {
       "word": "emails",
-      "start": 81.228,
-      "end": 81.624
+      "start": 81.3,
+      "end": 81.639
     },
     {
       "word": "you",
-      "start": 81.624,
-      "end": 81.887
+      "start": 81.639,
+      "end": 81.864
     },
     {
       "word": "don't",
-      "start": 81.887,
-      "end": 82.239
+      "start": 81.864,
+      "end": 82.165
     },
     {
       "word": "have",
-      "start": 82.239,
-      "end": 82.546
+      "start": 82.165,
+      "end": 82.428
     },
     {
       "word": "time",
-      "start": 82.546,
-      "end": 82.853
+      "start": 82.428,
+      "end": 82.691
     },
     {
       "word": "to",
-      "start": 82.853,
-      "end": 83.071
+      "start": 82.691,
+      "end": 82.878
     },
     {
       "word": "read",
-      "start": 83.071,
-      "end": 83.379
+      "start": 82.878,
+      "end": 83.141
     },
     {
       "word": "and",
-      "start": 83.379,
-      "end": 83.642
+      "start": 83.141,
+      "end": 83.365
     },
     {
       "word": "turns",
-      "start": 83.642,
-      "end": 83.993
+      "start": 83.365,
+      "end": 83.666
     },
     {
       "word": "them",
-      "start": 83.993,
-      "end": 84.301
+      "start": 83.666,
+      "end": 83.929
     },
     {
       "word": "into",
-      "start": 84.301,
-      "end": 84.608
+      "start": 83.929,
+      "end": 84.192
     },
     {
       "word": "something",
-      "start": 84.608,
-      "end": 85.137
+      "start": 84.192,
+      "end": 84.646
     },
     {
       "word": "you",
-      "start": 85.137,
-      "end": 85.4
+      "start": 84.646,
+      "end": 84.87
     },
     {
       "word": "can",
-      "start": 85.4,
-      "end": 85.663
+      "start": 84.87,
+      "end": 85.095
     },
     {
       "word": "act",
-      "start": 85.663,
-      "end": 85.926
+      "start": 85.095,
+      "end": 85.32
     },
     {
       "word": "on.",
-      "start": 85.926,
-      "end": 86.144
+      "start": 85.32,
+      "end": 85.507
     }
   ]
 }

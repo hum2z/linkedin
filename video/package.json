@@ -8,11 +8,12 @@
     "studio": "remotion studio",
     "build": "remotion render LifeAdmin out/life-admin.mp4",
     "still": "remotion still LifeAdmin out/still.png",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "transcript": "node scripts/make-transcript.mjs",
+    "build:explainer": "remotion render LifeAdminExplainer out/life-admin-explainer.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.503",
-    "@remotion/fonts": "^4.0.503",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "remotion": "4.0.503"

@@ -9,7 +9,8 @@ type Props = {
   y: number;
   w: number;
   h: number;
-  label: string;
+  /** omit when something else (a Callout) is doing the labelling */
+  label?: string;
   /** 0 → off, 1 → fully lit */
   progress: number;
   labelSide?: 'above' | 'below';
@@ -94,6 +95,7 @@ export const NodeHighlight: React.FC<Props> = ({
         }}
       />
       {/* label */}
+      {label ? (
       <div
         style={{
           position: 'absolute',
@@ -142,6 +144,7 @@ export const NodeHighlight: React.FC<Props> = ({
           {label}
         </div>
       </div>
+      ) : null}
     </>
   );
 };

@@ -1,21 +1,27 @@
-import {loadFont} from '@remotion/fonts';
 import {INTER_WOFF2_DATA_URI} from './fonts/inter';
 
 /**
  * Inter is embedded in the bundle rather than fetched from a CDN or the dev
  * server, so the render never depends on the network and every frame gets
  * identical metrics. See `src/fonts/inter.ts`.
+ *
+ * The face is registered as plain CSS and the load is kicked off without
+ * blocking: Remotion already waits for `document.fonts.ready` before it
+ * captures each frame, so a delayRender() here would only add a way for the
+ * render to fail.
  */
 const inter = 'InterLocal';
 
-loadFont({
-  family: inter,
-  url: INTER_WOFF2_DATA_URI,
-  format: 'woff2',
-  weight: '100 900',
-}).catch(() => {
-  // fall back to the system stack below rather than blocking the render
-});
+if (typeof document !== 'undefined') {
+  const styleId = 'life-admin-font-inter';
+  if (!document.getElementById(styleId)) {
+    const style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = `@font-face{font-family:'${inter}';src:url(${INTER_WOFF2_DATA_URI}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}`;
+    document.head.appendChild(style);
+  }
+  document.fonts.load(`600 64px "${inter}"`).catch(() => undefined);
+}
 
 /**
  * One visual system for the whole film. Nothing in the scenes should invent a

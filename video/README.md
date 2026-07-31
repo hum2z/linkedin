@@ -1,9 +1,13 @@
-# Life Admin — product film (Remotion)
+# Life Admin — video (Remotion)
 
-A ~25 second vertical (1080 × 1920) product-launch film for **Life Admin**, the
-automation that reads your inbox and sends back the part that actually matters.
+Two vertical (1080 × 1920) videos for **Life Admin**, the automation that reads
+your inbox and sends back the part that actually matters. Both are built from
+the same three assets and share one visual system.
 
-Problem → overload → product → automation → transformation → value → CTA.
+| Composition id | Length | What it is |
+| --- | --- | --- |
+| `LifeAdminExplainer` | ~89s | Narrated breakdown: the problem, the workflow, what happens to an email, before/after, why it's useful |
+| `LifeAdmin` | ~25s | Short product film — no voice, cut for a feed |
 
 ---
 
@@ -14,120 +18,153 @@ cd video
 npm install
 ```
 
-**Preview / scrub in the studio** (best way to tune timing):
+**Render the explainer:**
 
 ```bash
-npm run studio
+npx remotion render LifeAdminExplainer out/life-admin-explainer.mp4
 ```
 
-**Render the final video:**
+**Render the short film:**
 
 ```bash
 npx remotion render LifeAdmin out/life-admin.mp4
 ```
 
-That is the whole command — codec, quality and timeouts are already set in
-`remotion.config.ts`. Output lands at `video/out/life-admin.mp4`
-(H.264, CRF 16, 30 fps, 1080 × 1920, silent audio track so social platforms
-accept it).
+Those are the whole commands — codec, quality and timeouts are set in
+`remotion.config.ts`. Output is H.264, CRF 16, 30 fps, 1080 × 1920.
 
-Other useful ones:
+**Preview and scrub** (the fastest way to tune anything):
 
 ```bash
-# a single frame, for checking a composition
-npx remotion still LifeAdmin out/frame.png --frame=420
-
-# a slice, while you are iterating on one scene
-npx remotion render LifeAdmin out/scene5.mp4 --frames=453-579
+npm run studio
 ```
+
+Useful while iterating on one scene:
+
+```bash
+npx remotion still LifeAdminExplainer out/frame.png --frame=1350
+npx remotion render LifeAdminExplainer out/scene.mp4 --frames=1200-1480
+```
+
+---
+
+## Replacing the voiceover
+
+The explainer ships with a **silent placeholder** at
+`public/audio/voiceover.mp3` and *estimated* word timings, so it renders and can
+be judged before a voice exists. Two steps to make it real:
+
+**1. Record or generate the narration.** The script is
+`scripts/narration.txt` — that file is the source of truth for the words. Save
+the result as `public/audio/voiceover.mp3`.
+
+**2. Replace the word timings.** Every cut, callout and subtitle in the video is
+derived from `src/data/transcript.json`, so this is the only other thing to
+update. With [Whisper](https://github.com/openai/whisper) locally:
+
+```bash
+whisper public/audio/voiceover.mp3 --model small --word_timestamps True --output_format json
+```
+
+Then reshape it into the format below (any tool that gives you per-word start
+and end times will do — the file is deliberately simple):
+
+```json
+{
+  "estimated": false,
+  "audio": "audio/voiceover.mp3",
+  "speechEndsAt": 86.14,
+  "duration": 89.34,
+  "words": [
+    {"word": "Let", "start": 1.0, "end": 1.26},
+    {"word": "me", "start": 1.26, "end": 1.48}
+  ]
+}
+```
+
+- `speechEndsAt` — when the last word finishes. The end card comes up just after.
+- `duration` — total video length. `durationInFrames` is read from this.
+- `words` — in order, with punctuation kept on the word (`"day,"`, `"works."`).
+  Punctuation is what breaks the subtitles into lines and paces the cuts.
+
+Nothing else needs to change. The scenes are anchored to *phrases*, not
+timestamps: `timing.ts` looks up "So I built Life Admin" in the transcript and
+starts the intro scene there. A slower or faster read simply moves every cut
+with it.
+
+To go back to estimated timings after editing the script:
+
+```bash
+npm run transcript          # rewrites transcript.json + the silent placeholder
+```
+
+Adjust `SPEECH_SECONDS` in `scripts/make-transcript.mjs` to change the assumed
+speaking rate (currently 233 words over 85.5s ≈ 164 wpm).
 
 ---
 
 ## Replacing the three assets
 
-Everything media-related is behind **one file**. Drop your files into
-`public/assets/` using the same names and nothing else changes:
+Everything media-related is behind **one file**, `src/assets.ts`. Drop
+replacements into `public/assets/` with the same names:
 
-| What | File to replace | Referenced in |
+| | File | Note |
 | --- | --- | --- |
-| **BEFORE_EMAIL** — the long original email | `public/assets/before-email.jpg` | `src/assets.ts` |
-| **AFTER_EMAIL** — the Life Admin summary email | `public/assets/after-email.jpg` | `src/assets.ts` |
-| **WORKFLOW_RECORDING** — the screen recording | `public/assets/workflow.mp4` | `src/assets.ts` |
+| **BEFORE_EMAIL** | `public/assets/before-email.jpg` | update `width`/`height` in `src/assets.ts` if the dimensions change |
+| **AFTER_EMAIL** | `public/assets/after-email.jpg` | same |
+| **WORKFLOW_RECORDING** | `public/assets/workflow.mp4` | same |
 
-If your replacements have **different dimensions**, update the `width`/`height`
-next to each entry in `src/assets.ts`. The camera works in normalised (0–1)
-coordinates, so it re-frames itself once the dimensions are right.
+Two files hold measurements taken off those assets — re-measure only if you
+re-shoot them:
 
-Two more things are measured off the current assets and live in
-`src/content.ts`:
-
-- `WORKFLOW_STOPS` — the four nodes the camera visits, as normalised positions
-  inside the recording (currently *Gmail Trigger → Groq Extract → Parse &
-  Validate JSON → Build + Send Notification Email*). Change these if you
-  re-record the workflow with a different canvas position or zoom.
-- `BEFORE_HIGHLIGHTS` — the two phrases that light up inside the long email
-  (the amount and the deadline), as normalised rects on the image.
-
-`src/assets.ts` also carries `startAtSeconds` and `playbackRate` for the
-recording — the first two seconds of the current capture are the canvas
-settling before the run, so they are skipped.
+- `src/explainer/marks.ts` — the four nodes the tour visits (in the recording's
+  normalised space) and the lines to highlight on each screenshot.
+- `src/explainer/tour.ts` — which second of the recording each section of the
+  tour plays from, and the camera moves for it.
 
 ---
 
-## Changing the timing
+## How the explainer is put together
 
-`src/timing.ts` is the single source of truth. Every scene start frame is
-derived from the durations there, so you can lengthen a beat without touching a
-scene:
-
-```ts
-export const SCENES = {
-  overload:    s(3.9),   // 1 · notifications pile up
-  pain:        s(2.4),   // 2 · "Too many emails."
-  reveal:      s(2.6),   // 3 · "Meet Life Admin."
-  workflow:    s(6.2),   // 4 · the camera tours the real workflow
-  beforeAfter: s(4.2),   // 5 · long email → summary
-  value:       s(2.6),   // 6 · "Read less. Know more."
-  cta:         s(2.8),   // 7 · logo + CTA + fade to black
-};
+```
+src/explainer/
+  ExplainerVideo.tsx    the timeline — twelve slots, no hardcoded frames
+  timing.ts             scene boundaries, derived from narration anchors
+  transcript.ts         loads the word timings; builds the subtitle lines
+  marks.ts              where things are on the screenshots and the recording
+  tour.ts               the four workflow sections and their camera moves
+  components/
+    Voiceover           the audio track (add music/SFX here)
+    AnimatedSubtitle    2–5 words at a time, current word lifted out
+    Callout / MiniChip  "2 · AI ANALYSIS / Understands the email", and the small labels
+    WorkflowSection     recording + camera + node highlight + callout (scenes 5–8)
+    EmailShot           a screenshot the camera can move over
+    BeforeAfterCompare  the two messages side by side at the same width
+    FlowDiagram         EMAIL → AI → IMPORTANT INFORMATION → SUMMARY
+    EndCard             the close
+  scenes/               one file per scene, each takes its duration as a prop
 ```
 
-Scenes 3 and 4 are deliberately one continuous shot — the tour schedule inside
-`S3S4Product` is derived from `workflow`'s length, so the four stops re-space
-themselves automatically when you change it.
-
----
-
-## How it is put together
+and shared with the short film:
 
 ```
 src/
-  Root.tsx             registers the <Composition>
-  LifeAdminVideo.tsx   the timeline: seven <Sequence>s, no hardcoded frames
-  timing.ts            fps, size, every scene duration + derived start frames
-  theme.ts             colours, type, radii, safe margins, the embedded font
-  content.ts           all copy + the measurements taken off the assets
-  assets.ts            the only place that points at your media
-  anim.ts              easing curves, ramps, springs, the camera sampler
-  components/
-    Backdrop           near-black room, one soft light, vignette, grain
-    NotificationCard   a believable OS notification
-    CameraStage        the virtual camera (centre a point, set a scale)
-    WorkflowFrame      the application window the recording lives in
-    NodeHighlight      spotlight + ring + label for one node
-    DataPulse          one quiet pulse travelling the chain
-    EmailWindow        a mail window that clips and scrolls a screenshot
-    TextReveal         blur → sharp, rise, settle on a spring
-    Tag / Logo         BEFORE/AFTER chips, the mark and wordmark
-  scenes/              one file per scene, each takes its duration as a prop
-  fonts/inter.ts       GENERATED — Inter inlined as a data URI
+  theme.ts         colours, type, radii, safe margins, the embedded font
+  anim.ts          easing curves, ramps, springs, the camera samplers
+  components/      Backdrop · CameraStage · WorkflowFrame · NodeHighlight
+                   EmailWindow · DataPulse · TextReveal · Tag · Logo
+  fonts/inter.ts   GENERATED — Inter inlined as a data URI
 ```
 
+The recording is 16 seconds and the tour is nearly forty, so it is cut into four
+sections that run *forwards* through the footage — the execution log behind the
+nodes keeps moving in the right direction across the cuts.
+
 The font is embedded rather than fetched so a render never depends on the
-network or a CDN. To regenerate it after swapping the woff2 in `public/fonts`:
+network. To regenerate it after swapping the woff2 in `public/fonts`:
 
 ```bash
-node -e "const fs=require('fs');const b=fs.readFileSync('public/fonts/inter-latin-variable.woff2').toString('base64');console.log(b)"
+node -e "const fs=require('fs');console.log(fs.readFileSync('public/fonts/inter-latin-variable.woff2').toString('base64'))"
 ```
 
 and paste the output into `src/fonts/inter.ts`.
@@ -136,25 +173,32 @@ and paste the output into `src/fonts/inter.ts`.
 
 ## Sound
 
-No audio is generated. The animation is cut so effects drop straight onto the
-visual beats:
+Only the voiceover is played. The video carries a silent AAC track when the
+placeholder is in place, and the edit leaves obvious holes for effects:
 
-| ~time | beat |
+| beat | roughly |
 | --- | --- |
-| 0.0–3.9s | each notification arrival (12 of them, accelerating), then the sweep |
-| 3.9–6.3s | three type cuts |
-| 6.3–8.9s | the product reveal |
-| 8.9–15.1s | node activation ×4 (`NEW EMAIL`, `AI ANALYSIS`, `IMPORTANT DETAILS`, `SUMMARY READY`) |
-| 15.1–19.3s | the collapse — the single loudest moment |
-| 19.3–21.9s | three statements |
-| 21.9–24.7s | CTA, then the fade |
+| notification / email arrivals | 0–19s |
+| cut to the product | 22s |
+| node activation ×4 | 26s · 34s · 40s · 49s |
+| the compression into the summary | 56s |
+| panels landing side by side | 64–70s |
+| the flow chain building | 73–78s |
+| end card | 86s |
+
+Add them as extra `<Audio>` tags in `components/Voiceover.tsx` and keep them
+well under the voice.
 
 ---
 
 ## A note on claims
 
-Nothing in the film asserts a speed, a percentage or a time saved. The only
-process wording used is "Automatically processed". Every value shown in the
-before/after — `AED 12,569`, `Due 2026-08-03`, `Pay outstanding school fee`,
-`BILL · HIGH` — is transcribed from the supplied screenshots, and the workflow
-footage is the real recording.
+Nothing in either video asserts a speed, a percentage or a time saved, and no
+workflow step is described that isn't visible in the recording. The four nodes
+named on screen are the real ones — *Gmail Trigger → Extract Email Metadata*,
+*Groq Extract*, *Parse & Validate JSON*, *Build + Send Notification Email*.
+Every value shown in the before/after (`AED 12,569`, `Due: 2026-08-03`,
+`Pay outstanding school fee`, `[HIGH] BILL`) is transcribed from the supplied
+screenshots. The category chips in the problem scene ("PAYMENT DEADLINE",
+"EVENT", "APPOINTMENT", "DOCUMENT") illustrate the narration's list of the kinds
+of email that arrive — they are not claims about the message on screen.

@@ -105,6 +105,41 @@ export const sampleCamera = (frame: number, keys: CamKey[]): CamState => {
 };
 
 /**
+ * A spring-driven move between two shots. Heavy and slow to settle, so the
+ * camera always feels like it has mass.
+ */
+export const springCamera = ({
+  frame,
+  fps,
+  from,
+  to,
+  delay = 0,
+  damping = 200,
+  stiffness = 42,
+  mass = 1.1,
+}: {
+  frame: number;
+  fps: number;
+  from: CamState;
+  to: CamState;
+  delay?: number;
+  damping?: number;
+  stiffness?: number;
+  mass?: number;
+}): CamState => {
+  const p = spring({
+    frame: frame - delay,
+    fps,
+    config: {damping, stiffness, mass},
+  });
+  return {
+    x: lerp(from.x, to.x, p),
+    y: lerp(from.y, to.y, p),
+    s: lerp(from.s, to.s, p),
+  };
+};
+
+/**
  * A camera is never perfectly still — a few pixels of drift keeps the frame
  * alive without anyone noticing why.
  */

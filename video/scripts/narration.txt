@@ -1,0 +1,38 @@
+# The narration, and the single source of truth for the words in the video.
+#
+# One sentence per line. A blank line is a paragraph break (a slightly longer
+# breath). Lines starting with # are ignored.
+#
+# After editing this, run:  npm run transcript
+# That regenerates src/data/transcript.json (word timings) and the silent
+# placeholder at public/audio/voiceover.mp3.
+
+Let me show you how this email automation actually works.
+The problem is pretty simple.
+
+You probably get dozens of emails a day, and a lot of them contain something you need to do.
+Maybe a payment deadline, an event, an appointment, or a document you need to send.
+
+And it's usually buried inside a huge email.
+
+So I built Life Admin to deal with that automatically.
+
+The workflow checks the inbox for new emails.
+As soon as one comes in, the automation picks it up and processes it.
+
+It sends the email through the AI, which analyzes the content and works out what's actually important.
+
+Instead of keeping all the unnecessary text, it extracts the useful details — what you need to do, by when, and any dates or amounts.
+
+Once that's extracted, the workflow creates a short summary.
+
+And this is the part I actually care about.
+Instead of opening a massive email and working out what matters, you get the important part in a few lines.
+
+So this is the original email.
+And this is what comes out the other side.
+Same information, without all the noise.
+
+The goal isn't to replace your inbox.
+It's to make your inbox easier to deal with.
+And that's basically what Life Admin does — it takes the emails you don't have time to read and turns them into something you can act on.

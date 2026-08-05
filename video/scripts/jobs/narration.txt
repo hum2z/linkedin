@@ -1,0 +1,33 @@
+# Narration for the job-application follow-up tracker.
+#
+# One sentence per line. A blank line is a paragraph break. Lines starting
+# with # are ignored.
+#
+# Every claim in here is visible in the footage: the form fields, the node
+# names in the n8n canvas, the sheet columns, and the reminder card.
+
+Applying for jobs is the easy part.
+Following up is where it falls apart.
+
+You apply on a Tuesday, tell yourself you'll check back in a week, and the week goes by.
+Nobody follows up, because remembering which application is due today is its own job.
+
+So I built the thing that remembers for me.
+
+When I apply, I fill in one form. Company, role, link, notes.
+That's the only manual step in the whole system.
+
+Everything after it runs in n8n.
+It sends the application to Groq, which drafts the follow-up while the details are still fresh.
+
+Then it appends the row to a sheet — when I applied, when the follow-up is due, the status, and the draft itself.
+
+Every morning at nine, a second branch reads that sheet and pulls out anything due today.
+If something's due, it messages me on Telegram with the draft already written.
+I read it, change a word, and send it.
+
+It doesn't apply for me, and it doesn't talk to anyone for me.
+It just makes sure I never lose a week to forgetting.
+
+It's n8n, one Google Sheet, and a Groq key.
+If you want the workflow, DM me.

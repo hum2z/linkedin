@@ -11,7 +11,10 @@
     "upgrade": "remotion upgrade",
     "transcript": "node scripts/make-transcript.mjs",
     "build:explainer": "remotion render LifeAdminExplainer out/life-admin-explainer.mp4",
-    "voiceover": "node scripts/build-voiceover.mjs"
+    "voiceover": "node scripts/build-voiceover.mjs",
+    "voiceover:jobs": "node scripts/build-voiceover.mjs --dir=scripts/jobs --audio=audio/jobs-voiceover.mp3 --transcript=jobs-transcript.json --target=82",
+    "build:jobs": "remotion render JobTracker out/job-tracker.mp4",
+    "music": "node scripts/build-music.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.503",

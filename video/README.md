@@ -1,13 +1,15 @@
 # Life Admin — video (Remotion)
 
-Two vertical (1080 × 1920) videos for **Life Admin**, the automation that reads
-your inbox and sends back the part that actually matters. Both are built from
-the same three assets and share one visual system.
+Three vertical (1080 × 1920) films for two automations, sharing one visual
+system, one camera, and one way of building an edit: the narration is written
+first, the voice is generated from it, and every cut in the film is anchored to
+the words rather than to a timecode.
 
 | Composition id | Length | What it is |
 | --- | --- | --- |
-| `LifeAdminExplainer` | 88.7s | Narrated breakdown: the problem, the workflow, what happens to an email, before/after, why it's useful |
-| `LifeAdmin` | ~25s | Short product film — no voice, cut for a feed |
+| `JobTracker` | 81.8s | Job-application follow-up tracker: the form, the n8n canvas, the sheet, the day-7 reminder. Narrated, with music |
+| `LifeAdminExplainer` | 88.7s | Life Admin: the problem, the workflow, before/after, why it's useful. Narrated |
+| `LifeAdmin` | ~25s | Short Life Admin product film — no voice, cut for a feed |
 
 ---
 
@@ -18,7 +20,13 @@ cd video
 npm install
 ```
 
-**Render the explainer:**
+**Render the job tracker:**
+
+```bash
+npx remotion render JobTracker out/job-tracker.mp4
+```
+
+**Render the Life Admin explainer:**
 
 ```bash
 npx remotion render LifeAdminExplainer out/life-admin-explainer.mp4
@@ -46,9 +54,54 @@ npx remotion still LifeAdminExplainer out/frame.png --frame=1350
 npx remotion render LifeAdminExplainer out/scene.mp4 --frames=1200-1480
 ```
 
+
 ---
 
-## The voiceover
+## The job-tracker film
+
+A ~82s explainer for the job-application follow-up tracker.
+
+**Everything on screen is a real capture of the thing running.** No stock, no
+generated footage, nothing staged. The four assets in `public/assets/jobs/` were
+lifted out of the source recording (`scripts/jobs/README.md` has the exact
+crops):
+
+| File | What it is |
+| --- | --- |
+| `workflow.mp4` | the n8n canvas, panning across both branches (ping-pongs so it loops without a jump) |
+| `workflow-still.png` | one frame of the same canvas, held still so a node can be pointed at |
+| `form.mp4` | the intake form being filled in — Company, Role, Job Link, Notes |
+| `sheet.mp4` | the row landing in the Google Sheet, follow-up draft and all |
+| `reminder.png` | the day-7 reminder, with the message already written |
+
+Every claim in the narration is visible in one of those: the form fields, the
+node names (`Groq - Draft Follow-up & Analyze`, `Daily 9AM Check`,
+`Send Follow-up Reminder`, `Update Status to Reminder Sent`), the sheet columns
+(`applied_date`, `follow_up_date`, `status`, `follow_up_draft`) and the row
+itself — applied 2026-08-04, follow-up due 2026-08-11, exactly seven days.
+
+Its narration lives in `scripts/jobs/`, built the same way as the other film:
+
+```bash
+npm run voiceover:jobs     # clips → public/audio/jobs-voiceover.mp3 + word timings
+npm run music              # writes public/audio/jobs-music.mp3
+npm run build:jobs         # renders it
+```
+
+### The music
+
+`scripts/build-music.mjs` synthesises the bed rather than licensing one: a slow
+three-chord pad (Am → F → C), each chord a stack of sine partials with its own
+tremolo rate so the texture drifts instead of sitting still, low-passed hard so
+it lives under a voice. No rhythm on purpose — a pulse would fight the edit.
+
+It is written at −18 LUFS and the composition sits it ~12 dB under the
+narration. Change `MUSIC_GAIN` in `JobTrackerVideo.tsx` to taste, or swap
+`public/audio/jobs-music.mp3` for a track of your own.
+
+---
+
+## The Life Admin voiceover
 
 The narration is already generated and in the repo:
 
@@ -215,7 +268,7 @@ The narration is mixed at −16 LUFS with peaks just under −1.5 dBTP, which is
 where social platforms want it. Nothing else is played, and the edit leaves
 obvious holes for effects:
 
-| beat | roughly |
+| beat | roughly (Life Admin explainer) |
 | --- | --- |
 | notification / email arrivals | 0–19s |
 | cut to the product | 22s |

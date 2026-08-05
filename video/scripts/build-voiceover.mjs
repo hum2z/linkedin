@@ -11,7 +11,14 @@
  * belongs to without needing a forced aligner, and it lets the pacing between
  * sentences be set here rather than being whatever the voice happened to do.
  *
- * Usage: npm run voiceover
+ * Usage:
+ *   npm run voiceover            the Life Admin explainer
+ *   npm run voiceover:jobs       the job-tracker explainer
+ *
+ * or directly, for any other set:
+ *   node scripts/build-voiceover.mjs --dir=scripts/jobs \
+ *        --audio=audio/jobs-voiceover.mp3 --transcript=jobs-transcript.json \
+ *        --target=82
  *
  * To change the voice, regenerate the clips with any TTS (one file per
  * sentence, in order) and run this again. Nothing else changes.
@@ -31,11 +38,22 @@ import {fileURLToPath} from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const clipsDir = join(here, 'voice-clips');
-const workDir = join(here, '.voiceover-build');
+
+const arg = (name, fallback) => {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : fallback;
+};
+
+/** Which narration is being built. */
+const sourceDir = join(root, arg('dir', 'scripts'));
+const clipsDir = join(sourceDir, 'voice-clips');
+const narrationFile = join(sourceDir, 'narration.txt');
+const audioOut = join(root, 'public', arg('audio', 'audio/voiceover.mp3'));
+const transcriptOut = join(root, 'src/data', arg('transcript', 'transcript.json'));
+const workDir = join(root, 'scripts/.voiceover-build');
 
 /** How long the finished video should be, in seconds. */
-const TARGET_TOTAL = 89;
+const TARGET_TOTAL = Number(arg('target', '89'));
 /** Silence before the first word. */
 const LEAD_IN = 1.0;
 /** How long the end card holds after the last word. */
@@ -63,7 +81,7 @@ const wavSeconds = (file) => (statSync(file).size - 44) / BYTES_PER_SECOND;
 
 // ── the script ──────────────────────────────────────────────────────────────
 
-const raw = readFileSync(join(here, 'narration.txt'), 'utf8');
+const raw = readFileSync(narrationFile, 'utf8');
 const paragraphs = raw
   .split('\n')
   .filter((line) => !line.trimStart().startsWith('#'))
@@ -88,7 +106,7 @@ const clips = readdirSync(clipsDir)
 
 if (clips.length !== sentences.length) {
   throw new Error(
-    `narration.txt has ${sentences.length} sentences but scripts/voice-clips has ${clips.length} clips. There must be exactly one clip per sentence, named so they sort in order.`,
+    `${narrationFile} has ${sentences.length} sentences but its voice-clips folder has ${clips.length} clips. There must be exactly one clip per sentence, named so they sort in order.`,
   );
 }
 
@@ -176,7 +194,7 @@ writeFileSync(
   parts.map((p) => `file '${p.replace(/'/g, "'\\''")}'`).join('\n') + '\n',
 );
 
-mkdirSync(join(root, 'public/audio'), {recursive: true});
+mkdirSync(dirname(audioOut), {recursive: true});
 run([
   '-f',
   'concat',
@@ -190,7 +208,7 @@ run([
   'libmp3lame',
   '-q:a',
   '2',
-  join(root, 'public/audio/voiceover.mp3'),
+  audioOut,
 ]);
 
 // ── word timings ────────────────────────────────────────────────────────────
@@ -225,12 +243,13 @@ timeline.forEach((sentence) => {
   });
 });
 
+mkdirSync(dirname(transcriptOut), {recursive: true});
 writeFileSync(
-  join(root, 'src/data/transcript.json'),
+  transcriptOut,
   JSON.stringify(
     {
       estimated: false,
-      audio: 'audio/voiceover.mp3',
+      audio: arg('audio', 'audio/voiceover.mp3'),
       speechEndsAt: Number(speechEndsAt.toFixed(3)),
       duration: Number(total.toFixed(3)),
       words,
